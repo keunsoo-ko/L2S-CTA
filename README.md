@@ -1,21 +1,30 @@
-# Localization-to-Synthesis Framework for Virtual CT Angiography
+# L2S-CTA
 
-PyTorch inference for virtual CTA synthesis from three consecutive NCCT slices.
+**[Localization-to-synthesis framework for virtual CT angiography](https://www.nature.com/articles/s41598-026-67278-3)**  
+Keunsoo Ko\*, Jin Young Yoo\*, Moon Hyung Choi, Ilah Shin, Kyu-Jin Jung, and Jimin Kim†  
+<sub>\* Equal contribution · † Corresponding author</sub>
+
+*Scientific Reports* **16**, 38562 (2026) · [DOI](https://doi.org/10.1038/s41598-026-67278-3) · [Pretrained weights][weights] · [Cite this paper](#citation)
+
+This repository provides the official PyTorch inference code for **L2S-CTA**, a two-stage method for synthesizing virtual CT angiography (vCTA) from non-contrast CT (NCCT) of the head and neck.
+
+The localization network uses inter-slice local attention (ILA) to locate vessels across three consecutive axial slices. The synthesis network combines features from the localization network with the center NCCT slice to generate the corresponding vCTA image.
 
 ## Setup
 
-Place `Virtual-CTA-checkpoints.zip` next to `test.py` and run
-
 ```bash
 pip install -r requirements.txt
-python -m zipfile -e Virtual-CTA-checkpoints.zip .
 ```
+
+Download both checkpoint files from [Dropbox][weights] and place them in `checkpoints/virtual_cta/` under the repository root.
 
 ```text
 checkpoints/virtual_cta/
     latest_net_G.pth
     latest_net_Seg.pth
 ```
+
+[weights]: https://www.dropbox.com/scl/fo/zbcw9seew3mccdr28j6xs/AHuWB13c3JkMJMBWzJxLyYY?rlkey=2hydwal7ced4j793nfd9ag24c&dl=0
 
 ## Inference
 
@@ -40,12 +49,27 @@ The model predicts the center slice of each triplet. The example produces result
 
 ## Using an existing pix2pix project
 
-For inference in [pytorch-CycleGAN-and-pix2pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/tree/2a7afba2895d52556dd5dfe07e8555ef657ced6f), run these commands from the project root.
+For inference in [pytorch-CycleGAN-and-pix2pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix/tree/2a7afba2895d52556dd5dfe07e8555ef657ced6f), copy `models/virtual_cta_model.py`, `models/seg_model.py` and `data/ncct_dataset.py` to the same paths in your project. Place the checkpoints as shown in [Setup](#setup) and install the additional dependencies.
 
 ```bash
 pip install segmentation-models-pytorch==0.5.0 opencv-python-headless
-python -m zipfile -e Virtual-CTA-pix2pix.zip .
-python -m zipfile -e Virtual-CTA-checkpoints.zip .
 ```
 
 For training, copy `models/seg_model.py` into your pix2pix project and reuse the network setup and forward pass from `models/virtual_cta_model.py` with `--netG unet_256 --norm batch`. Use your own paired data loader, losses and optimizer step.
+
+## Citation
+
+If you use L2S-CTA, our code, or the pretrained weights in your research, please cite our paper.
+
+```bibtex
+@article{ko2026l2scta,
+  title   = {Localization-to-synthesis framework for virtual {CT} angiography},
+  author  = {Ko, Keunsoo and Yoo, Jin Young and Choi, Moon Hyung and
+             Shin, Ilah and Jung, Kyu-Jin and Kim, Jimin},
+  journal = {Scientific Reports},
+  volume  = {16},
+  pages   = {38562},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-67278-3}
+}
+```

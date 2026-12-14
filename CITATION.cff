@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+type: software
+title: L2S-CTA
+message: "If you use L2S-CTA, our code, or the pretrained weights in your research, please cite our paper."
+authors:
+  - given-names: Keunsoo
+    family-names: Ko
+repository-code: https://github.com/keunsoo-ko/L2S-CTA
+preferred-citation:
+  type: article
+  title: Localization-to-synthesis framework for virtual CT angiography
+  authors:
+    - given-names: Keunsoo
+      family-names: Ko
+    - given-names: Jin Young
+      family-names: Yoo
+    - given-names: Moon Hyung
+      family-names: Choi
+    - given-names: Ilah
+      family-names: Shin
+    - given-names: Kyu-Jin
+      family-names: Jung
+    - given-names: Jimin
+      family-names: Kim
+  journal: Scientific Reports
+  year: 2026
+  volume: 16
+  start: 38562
+  doi: 10.1038/s41598-026-67278-3
