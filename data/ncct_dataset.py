@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LicenseRef-L2S-CTA-Research-1.0
+# L2S-CTA licensing notice updated 2026-12-16. See LICENSE for scope and prior grants.
 from pathlib import Path
 
 import cv2

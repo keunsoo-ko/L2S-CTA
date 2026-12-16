@@ -4,11 +4,29 @@
 Keunsoo Ko\*, Jin Young Yoo\*, Moon Hyung Choi, Ilah Shin, Kyu-Jin Jung, and Jimin Kim†  
 <sub>\* Equal contribution · † Corresponding author</sub>
 
-*Scientific Reports* **16**, 38562 (2026) · [DOI](https://doi.org/10.1038/s41598-026-67278-3) · [Pretrained weights][weights] · [Cite this paper](#citation)
+*Scientific Reports* **16**, 38562 (2026) · [DOI](https://doi.org/10.1038/s41598-026-67278-3) · [Pretrained weights](#pretrained-weights) · [Cite this paper](#citation)
 
 This repository provides the official PyTorch inference code for **L2S-CTA**, a two-stage method for synthesizing virtual CT angiography (vCTA) from non-contrast CT (NCCT) of the head and neck.
 
 The localization network uses inter-slice local attention (ILA) to locate vessels across three consecutive axial slices. The synthesis network combines features from the localization network with the center NCCT slice to generate the corresponding vCTA image.
+
+## Research license
+
+The [L2S-CTA Noncommercial Research License v1.0](LICENSE) covers the three
+original L2S-CTA modules listed there and the two pretrained checkpoints
+offered below. You may reproduce the study, fine-tune the models, teach
+and publish findings for noncommercial research and education.
+
+Commercial product development, clinical use and redistribution require
+separate written permission from the relevant rights holders unless you
+already have an independent right to do so. For inquiries, contact the
+[repository maintainer](https://github.com/keunsoo-ko). Please share the
+repository link when directing others to the files.
+
+These terms apply from this revision forward. They preserve all valid
+earlier permissions, including those under [Apache 2.0](licenses/Apache-2.0.txt),
+and grant no new patent license. The [pix2pix notices](LICENSE.pix2pix)
+continue to apply to the upstream components.
 
 ## Setup
 
@@ -16,7 +34,11 @@ The localization network uses inter-slice local attention (ILA) to locate vessel
 pip install -r requirements.txt
 ```
 
-Download both checkpoint files from [Dropbox][weights] and place them in `checkpoints/virtual_cta/` under the repository root.
+### Pretrained weights
+
+Both checkpoints are offered under the [research license](LICENSE).
+Download them from [Dropbox][weights] and place them in
+`checkpoints/virtual_cta/` under the repository root.
 
 ```text
 checkpoints/virtual_cta/
